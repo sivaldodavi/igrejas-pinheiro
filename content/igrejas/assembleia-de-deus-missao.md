@@ -1,5 +1,6 @@
 ---
 title: "Catedral das Assembleias de Deus Missão — Ministério de Pinheiro"
+rotulo: "AD Missão"
 denominacao: "Assembleia de Deus"
 governo: "Convencional"
 fundacao:

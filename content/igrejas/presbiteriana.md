@@ -1,5 +1,6 @@
 ---
 title: "Igreja Presbiteriana de Pinheiro"
+rotulo: "Presbiteriana"
 denominacao: "Presbiteriana"
 governo: "Presbiteriano"
 vinculo: "Igreja Presbiteriana do Brasil (IPB)"

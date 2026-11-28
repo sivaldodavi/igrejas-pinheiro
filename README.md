@@ -39,8 +39,10 @@ O site é feito em [Hugo](https://gohugo.io): 100% estático, sem banco de dados
 | Igreja Presbiteriana de Pinheiro | Presbiteriana (IPB) | Centro | ✅ história completa |
 | Primeira Igreja Batista de Pinheiro | Batista | Centro | 📝 aberta para contribuições |
 | Catedral das Assembleias de Deus Missão — Ministério de Pinheiro | Assembleia de Deus | Centro | 📝 aberta para contribuições |
+| Igreja Adventista do Sétimo Dia — Central | Adventista | Centro | 📝 aberta para contribuições |
+| Igreja Adventista do Sétimo Dia — Floresta | Adventista | Floresta | 📝 aberta para contribuições |
 
-A ficha da igreja presbiteriana foi escrita a partir do [documentário dos 31 anos da igreja](https://www.youtube.com/watch?v=bQR_LhKQ_Rw), com depoimentos de membros, filhos de membros e pastores. As outras duas estão mapeadas com endereço e coordenadas conferidos: falta a história, e é aí que você entra.
+A ficha da igreja presbiteriana foi escrita a partir do [documentário dos 31 anos da igreja](https://www.youtube.com/watch?v=bQR_LhKQ_Rw), com depoimentos de membros, filhos de membros e pastores. As demais estão mapeadas com endereço e coordenadas conferidos em mapas públicos: falta a história, e é aí que você entra.
 
 **Projetos sociais** também entram no acervo e no mapa — escolinha de futebol, reforço escolar, distribuição de alimentos, curso profissionalizante —, com ou sem vínculo com uma igreja. Ainda não há nenhum cadastrado.
 
@@ -104,7 +106,8 @@ Cada igreja é **um arquivo** em `content/igrejas/`. Para adicionar a sua, copie
 ```yaml
 ---
 title: "Nome da igreja"
-denominacao: "Batista"          # Presbiteriana | Batista | Assembleia de Deus | ...
+denominacao: "Batista"          # Presbiteriana | Batista | Assembleia de Deus | Adventista | ...
+rotulo: "1ª Batista"            # nome curto que aparece no mapa (opcional)
 governo: "Congregacional"       # Presbiteriano | Congregacional | Convencional | Episcopal
 vinculo: "Convenção Batista Brasileira"
 fundacao: 1987                  # deixe vazio se ninguém sabe ao certo

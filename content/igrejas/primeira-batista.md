@@ -1,5 +1,6 @@
 ---
 title: "Primeira Igreja Batista de Pinheiro"
+rotulo: "1ª Batista"
 denominacao: "Batista"
 governo: "Congregacional"
 fundacao:

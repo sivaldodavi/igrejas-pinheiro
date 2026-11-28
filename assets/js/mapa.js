@@ -45,6 +45,7 @@
 
     var cor = getComputedStyle(item).getPropertyValue("--c").trim() || "#1c2b2e";
     var nome = item.querySelector(".nome").textContent.trim();
+    var rotulo = (item.dataset.rotulo || "").trim() || nome;
     var sub = (item.querySelector(".sub") || {}).textContent || "";
     var href = item.getAttribute("href");
     var projeto = item.dataset.tipo === "projeto";
@@ -68,7 +69,7 @@
     var pino = marcador.getElement().querySelector(".pino");
     if (pino) pino.style.setProperty("--c", cor);
 
-    marcador.bindTooltip(nome, {
+    marcador.bindTooltip(rotulo, {
       permanent: true,
       direction: "right",
       offset: [12, 0],

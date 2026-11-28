@@ -32,6 +32,7 @@
       <button type="button" data-den="Presbiteriana" aria-pressed="false">Presbiteriana</button>
       <button type="button" data-den="Batista" aria-pressed="false">Batista</button>
       <button type="button" data-den="Assembleia de Deus" aria-pressed="false">Assembleia de Deus</button>
+      <button type="button" data-den="Adventista" aria-pressed="false">Adventista</button>
       {{- if $projetos }}
       <button type="button" data-den="Projetos" aria-pressed="false">Projetos</button>
       {{- end }}
@@ -41,7 +42,8 @@
       <li>
         <a class="item den-{{ .Params.denominacao | urlize }}" href="{{ .RelPermalink }}"
            data-lat="{{ with .Params.coords }}{{ .lat }}{{ end }}" data-lng="{{ with .Params.coords }}{{ .lng }}{{ end }}"
-           data-den="{{ .Params.denominacao }}" data-tipo="igreja">
+           data-den="{{ .Params.denominacao }}" data-tipo="igreja"
+           data-rotulo="{{ with .Params.rotulo }}{{ . }}{{ end }}">
           <span class="nome">{{ .Title }}</span>
           <span class="sub">{{ .Params.denominacao }}{{ with .Params.bairro }} · {{ . }}{{ end }}</span>
           <span class="tags">{{ with .Params.fundacao }}desde {{ . }}{{ else }}sem data de fundação{{ end }}{{ if eq .Params.status "revisao" }} · ficha em revisão{{ end }}</span>
@@ -77,6 +79,7 @@
       <span style="--c: var(--presb)">Presbiteriana</span>
       <span style="--c: var(--batista)">Batista</span>
       <span style="--c: var(--ad)">Assembleia de Deus</span>
+      <span style="--c: var(--adventista)">Adventista</span>
       {{- if $projetos }}<span style="--c: var(--projeto)" class="legenda-projeto">Projeto social</span>{{ end }}
       <span class="legenda-fonte">Base cartográfica © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></span>
     </div>

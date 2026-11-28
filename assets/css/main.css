@@ -1,7 +1,7 @@
 :root {
   --papel: #eceee8; --papel-2: #e2e6de; --branco: #f7f8f5;
   --tinta: #1c2b2e; --tinta-suave: #55645f; --linha: #c5ccc4;
-  --presb: #7a3e6b; --batista: #a24d2b; --ad: #2d5e46; --outra: #6a5a7d; --projeto: #2b4b7c;
+  --presb: #7a3e6b; --batista: #a24d2b; --ad: #2d5e46; --adventista: #1c6b73; --outra: #6a5a7d; --projeto: #2b4b7c;
   --foco: #2b4b7c;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -13,6 +13,7 @@
 .den-presbiteriana { --c: var(--presb); }
 .den-batista { --c: var(--batista); }
 .den-assembleia-de-deus { --c: var(--ad); }
+.den-adventista { --c: var(--adventista); }
 .den-projeto { --c: var(--projeto); }
 
 * { box-sizing: border-box; }
