@@ -1,0 +1,101 @@
+{{ define "main" }}
+{{- $igrejas := where site.RegularPages "Section" "igrejas" -}}
+{{- $publicadas := where $igrejas "Params.status" "publicada" -}}
+{{- $bairros := slice -}}
+{{- $anos := slice -}}
+{{- range $igrejas -}}
+  {{- with .Params.bairro }}{{ $bairros = $bairros | append . }}{{ end -}}
+  {{- with .Params.fundacao }}{{ $anos = $anos | append . }}{{ end -}}
+{{- end -}}
+<section class="abertura">
+  <p class="olho">Pinheiro · Maranhão · Baixada Maranhense</p>
+  <h1>Cada igreja guarda uma história, uma doutrina e uma forma de governo. Aqui ficam registradas.</h1>
+  <p class="slogan">{{ site.Params.slogan }}</p>
+  <div class="numeros">
+    <div><strong>{{ len $igrejas }}</strong>igrejas no mapa</div>
+    <div><strong>{{ len $publicadas }}</strong>{{ if eq (len $publicadas) 1 }}ficha com história{{ else }}fichas com história{{ end }}</div>
+        <div><strong>{{ len (uniq $bairros) }}</strong>{{ if eq (len (uniq $bairros)) 1 }}bairro{{ else }}bairros{{ end }}</div>
+    <div><strong>{{ if $anos }}{{ index (sort $anos) 0 }}{{ else }}—{{ end }}</strong>primeiro registro</div>
+  </div>
+</section>
+
+<section id="mapa" class="explorar" aria-label="Mapa e lista de igrejas">
+  <div class="lista">
+    <h2 class="lista-titulo">Igrejas mapeadas</h2>
+    <label class="campo">Buscar
+      <input type="search" id="busca" placeholder="Nome, bairro ou denominação" autocomplete="off">
+    </label>
+    <div class="filtros" role="group" aria-label="Filtrar por denominação">
+      <button type="button" data-den="" aria-pressed="true">Todas</button>
+      <button type="button" data-den="Presbiteriana" aria-pressed="false">Presbiteriana</button>
+      <button type="button" data-den="Batista" aria-pressed="false">Batista</button>
+      <button type="button" data-den="Assembleia de Deus" aria-pressed="false">Assembleia de Deus</button>
+    </div>
+    <ul class="itens" id="itens">
+      {{- range $igrejas.ByTitle }}
+      <li>
+        <a class="item den-{{ .Params.denominacao | urlize }}" href="{{ .RelPermalink }}"
+           data-lat="{{ with .Params.coords }}{{ .lat }}{{ end }}" data-lng="{{ with .Params.coords }}{{ .lng }}{{ end }}"
+           data-den="{{ .Params.denominacao }}" data-slug="{{ .File.BaseFileName }}">
+          <span class="nome">{{ .Title }}</span>
+          <span class="sub">{{ with .Params.denominacao }}{{ . }}{{ end }}{{ with .Params.bairro }} · {{ . }}{{ end }}</span>
+          <span class="tags">{{ with .Params.fundacao }}desde {{ . }}{{ else }}sem data de fundação{{ end }}{{ if eq .Params.status "revisao" }} · ficha em revisão{{ end }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    <p class="vazio" id="vazio" hidden>Nenhuma igreja corresponde aos filtros.</p>
+  </div>
+
+  <div class="mapa-col">
+    <div class="barra-mapa">
+      <span>Pinheiro — MA</span>
+      <span class="barra-nota">arraste e aproxime para ver cada ponto</span>
+    </div>
+    <div id="mapa" class="mapa" role="application" aria-label="Mapa com a localização das igrejas">
+      <noscript>
+        <p class="mapa-semjs">O mapa interativo precisa de JavaScript. Os endereços estão na lista ao lado e em cada ficha.</p>
+      </noscript>
+    </div>
+    <div class="legenda">
+      <span style="--c: var(--presb)">Presbiteriana</span>
+      <span style="--c: var(--batista)">Batista</span>
+      <span style="--c: var(--ad)">Assembleia de Deus</span>
+      <span class="legenda-fonte">Base cartográfica © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></span>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="fichas">
+  <h2>Fichas</h2>
+  <p class="lead">Cada ficha reúne o que a igreja conta sobre a própria origem, o que declara crer e como se organiza — com a fonte de cada informação.</p>
+  <div class="grade">
+    {{- range $igrejas.ByTitle }}
+    <a class="cartao den-{{ .Params.denominacao | urlize }}" href="{{ .RelPermalink }}">
+      <span class="cartao-den">{{ .Params.denominacao }}</span>
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Params.resumo }}</p>
+      <span class="cartao-meta">{{ with .Params.bairro }}{{ . }}{{ end }}{{ with .Params.fundacao }} · desde {{ . }}{{ end }}</span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+
+<section class="secao contribuir" id="contribuir">
+  <div>
+    <h2>Conhece outra igreja ou outra história?</h2>
+    <p class="lead">O acervo cresce com quem viveu. Envie a história da sua igreja, corrija um dado ou aponte uma foto: tudo passa por revisão antes de entrar no ar.</p>
+    <div class="acoes">
+      <a class="botao" href="{{ site.Params.github }}/issues/new" rel="noopener">Enviar uma contribuição</a>
+      <a class="botao secundario" href="{{ "/sobre/" | relURL }}">Como funciona a curadoria</a>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ define "scripts" }}
+{{- with resources.Get "js/mapa.js" }}
+{{ $js := . | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
+{{ end }}

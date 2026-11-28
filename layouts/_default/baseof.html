@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+{{ partial "head.html" . }}
+<body>
+<a class="pular" href="#inicio">Pular para o conteúdo</a>
+{{ partial "topo.html" . }}
+<main id="inicio">
+  {{ block "main" . }}{{ end }}
+</main>
+{{ partial "rodape.html" . }}
+{{ block "scripts" . }}{{ end }}
+</body>
+</html>

@@ -1,0 +1,25 @@
+{{ define "main" }}
+<article class="pagina pagina-prosa">
+  <header class="pagina-cabeca">
+    <p class="olho">Acervo</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+  </header>
+
+  <div class="grade">
+    {{ range .Pages.ByTitle }}
+    <a class="cartao den-{{ .Params.denominacao | urlize }}" href="{{ .RelPermalink }}">
+      <span class="cartao-den">{{ .Params.denominacao }}</span>
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Params.resumo }}</p>
+      <span class="cartao-meta">{{ with .Params.bairro }}{{ . }}{{ end }}{{ with .Params.fundacao }} · desde {{ . }}{{ end }}</span>
+    </a>
+    {{ end }}
+  </div>
+
+  <p class="fonte-cta">
+    Falta a sua igreja aqui?
+    <a href="{{ site.Params.github }}/issues/new" rel="noopener">Envie a história</a>.
+  </p>
+</article>
+{{ end }}

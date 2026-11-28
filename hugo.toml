@@ -1,0 +1,21 @@
+baseURL = "https://sivaldodavi.github.io/igrejas-pinheiro/"
+locale = "pt-BR"
+defaultContentLanguage = "pt"
+title = "Igrejas de Pinheiro"
+enableRobotsTXT = true
+
+[params]
+  slogan = "Documentando a história do Evangelho em Pinheiro, no Maranhão, através das igrejas (e projetos) locais."
+  descricao = "Mapa, história, doutrina e organização das igrejas evangélicas de Pinheiro, Maranhão."
+  github = "https://github.com/sivaldodavi/igrejas-pinheiro"
+  instagram = "https://instagram.com/presbiterianapinheiro"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[outputs]
+  home = ["HTML", "RSS"]

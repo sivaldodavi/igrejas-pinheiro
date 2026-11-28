@@ -1,0 +1,97 @@
+{{ define "main" }}
+{{- if eq .Section "igrejas" -}}
+<article class="pagina">
+  <header class="pagina-cabeca">
+    <p class="olho">{{ with .Params.denominacao }}{{ . }}{{ end }}{{ with .Params.bairro }} · {{ . }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.resumo }}<p class="resumo">{{ . }}</p>{{ end }}
+    <p class="badges">
+      <span class="badge {{ .Params.status }}">{{ if eq .Params.status "publicada" }}ficha publicada{{ else }}ficha em revisão{{ end }}</span>
+      {{ with .Params.atualizado }}<span class="badge neutro">atualizada em {{ . }}</span>{{ end }}
+    </p>
+  </header>
+
+  <div class="corpo">
+    <div class="principal">
+      {{ with .Params.foto }}
+      <figure class="foto">
+        <img src="{{ . | relURL }}" alt="Fachada da {{ $.Title }}" loading="lazy">
+        {{ with $.Params.foto_credito }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
+      {{ end }}
+      <div class="prosa">
+        {{ .Content }}
+      </div>
+      {{ with .Params.linha_do_tempo }}
+      <h2 class="subtitulo">Linha do tempo</h2>
+      <ul class="linha-tempo">
+        {{ range . }}
+        <li>
+          <span class="ano">{{ .ano }}</span>
+          {{ with .titulo }}<strong>{{ . }}</strong>{{ end }}
+          <span class="texto">{{ .texto }}</span>
+        </li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    </div>
+
+    <aside class="lateral">
+      <div class="bloco">
+        <h2 class="bloco-titulo">Ficha técnica</h2>
+        <dl class="dados">
+          {{ with .Params.denominacao }}<dt>Denominação</dt><dd>{{ . }}</dd>{{ end }}
+          {{ with .Params.governo }}<dt>Governo</dt><dd>{{ . }}</dd>{{ end }}
+          {{ with .Params.vinculo }}<dt>Vínculo</dt><dd>{{ . }}</dd>{{ end }}
+          {{ with .Params.fundacao }}<dt>Fundação</dt><dd>{{ . }}</dd>{{ else }}<dt>Fundação</dt><dd class="faltando">não informada</dd>{{ end }}
+          {{ with .Params.endereco }}<dt>Endereço</dt><dd>{{ . }}</dd>{{ else }}<dt>Endereço</dt><dd class="faltando">não informado</dd>{{ end }}
+          {{ with .Params.coords }}
+          <dt>Coordenadas</dt>
+          <dd>
+            {{ .lat }}, {{ .lng }}
+            {{ if eq $.Params.precisao "aproximada" }}<span class="nota">(aproximada)</span>{{ end }}
+            <a class="link-mapa" href="https://www.openstreetmap.org/?mlat={{ .lat }}&mlon={{ .lng }}#map=18/{{ .lat }}/{{ .lng }}" rel="noopener">ver no mapa</a>
+          </dd>
+          {{ end }}
+          {{ with .Params.instagram }}<dt>Instagram</dt><dd><a href="https://instagram.com/{{ . }}" rel="noopener">@{{ . }}</a></dd>{{ end }}
+          {{ with .Params.telefone }}<dt>Telefone</dt><dd>{{ . }}</dd>{{ end }}
+        </dl>
+      </div>
+
+      {{ with .Params.doutrina }}
+      <div class="bloco">
+        <h2 class="bloco-titulo">O que declara</h2>
+        <dl class="doutrina">
+          {{ range . }}
+          <div class="linha-campo">
+            <dt>{{ .campo }}</dt>
+            <dd>{{ .valor }}{{ with .fonte }}<span class="origem">{{ . }}</span>{{ end }}</dd>
+          </div>
+          {{ end }}
+        </dl>
+      </div>
+      {{ end }}
+
+      <div class="bloco">
+        <h2 class="bloco-titulo">Fontes desta ficha</h2>
+        {{ with .Params.fonte }}<p class="fonte">{{ . | safeHTML }}</p>{{ else }}<p class="fonte faltando">Nenhuma fonte registrada ainda.</p>{{ end }}
+        <p class="fonte-cta">
+          Encontrou algo incorreto ou tem uma história para acrescentar?
+          <a href="{{ site.Params.github }}/issues/new" rel="noopener">Abra uma contribuição</a>.
+        </p>
+      </div>
+    </aside>
+  </div>
+</article>
+{{- else -}}
+<article class="pagina pagina-prosa">
+  <header class="pagina-cabeca">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.resumo }}<p class="resumo">{{ . }}</p>{{ end }}
+  </header>
+  <div class="prosa">
+    {{ .Content }}
+  </div>
+</article>
+{{- end -}}
+{{ end }}
