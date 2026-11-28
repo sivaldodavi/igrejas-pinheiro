@@ -3,7 +3,8 @@
 (function () {
   "use strict";
 
-  var elMapa = document.getElementById("mapa");
+  /* A seção leva id="mapa" (âncora do menu); o mapa em si é #mapa-canvas. */
+  var elMapa = document.getElementById("mapa-canvas") || document.querySelector(".mapa");
   var lista = document.getElementById("itens");
   if (!elMapa || !lista) return;
 
