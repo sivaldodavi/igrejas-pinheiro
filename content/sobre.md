@@ -17,13 +17,16 @@ Toda informação tem uma fonte declarada: um documentário, uma entrevista, um 
 
 ## O que está no mapa
 
-O mapa usa dados do [OpenStreetMap](https://www.openstreetmap.org/copyright) e mostra igrejas evangélicas da cidade. As coordenadas são conferidas em mapas públicos; quando a localização é aproximada, a ficha avisa. Católicas e outros templos não religiosos ficam fora deste acervo.
+O mapa usa dados do [OpenStreetMap](https://www.openstreetmap.org/copyright) e mostra as igrejas do acervo e os projetos sociais cristãos da cidade — escolinhas de futebol, reforço escolar, distribuição de alimentos —, tenham vínculo com uma denominação ou não. As coordenadas são conferidas em mapas públicos; quando a localização é aproximada, a ficha avisa.
+
+As igrejas também aparecem numa **árvore de origem**: quem nasceu de quem, que congregação virou igreja, que grupo se desligou e plantou outra comunidade. Quando essa relação não está registrada, a árvore diz isso em vez de supor.
 
 ## Como contribuir
 
 O projeto é aberto. Você pode:
 
 - **Enviar a história da sua igreja** — por escrito, em áudio transcrito ou em fotos com crédito.
+- **Cadastrar um projeto social** — com o nome de quem coordena e o endereço onde acontece.
 - **Corrigir um dado** — endereço, ano de fundação, nome de pastor.
 - **Ceder uma foto** — com autorização de uso e o nome de quem fotografou.
 - **Revisar um texto** — quem viveu a história percebe detalhes que ninguém mais percebe.

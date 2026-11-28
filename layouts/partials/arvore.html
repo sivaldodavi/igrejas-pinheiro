@@ -1,0 +1,18 @@
+{{- /* Árvore de origem: cada igreja aponta para a igreja que a plantou via origem.igreja (slug). */ -}}
+{{- $paginas := where site.RegularPages "Section" "igrejas" -}}
+{{- $temArvore := false -}}
+{{- range $paginas }}{{ with .Params.origem }}{{ with .igreja }}{{ $temArvore = true }}{{ end }}{{ end }}{{ end -}}
+
+{{- if $temArvore -}}
+<ul class="arvore">
+  {{- range $paginas -}}
+    {{- $pai := "" -}}
+    {{- with .Params.origem }}{{ with .igreja }}{{ $pai = . }}{{ end }}{{ end -}}
+    {{- if not $pai }}
+  <li>{{ partial "arvore-no.html" (dict "pagina" . "paginas" $paginas) }}</li>
+    {{- end }}
+  {{- end }}
+</ul>
+{{- else -}}
+<p class="fonte faltando">Nenhuma ramificação registrada ainda. Se a sua igreja nasceu de outra — uma congregação que virou igreja, um grupo que se desligou —, conte para a gente: é isso que monta esta árvore.</p>
+{{- end -}}

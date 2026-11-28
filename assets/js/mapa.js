@@ -1,5 +1,5 @@
-/* Mapa real (Leaflet + OpenStreetMap) e filtros da lista.
-   Sem build step: lê os dados direto dos itens já renderizados pelo Hugo. */
+/* Mapa (Leaflet + OpenStreetMap), rótulos fixos e filtros da lista.
+   Lê os dados direto dos itens que o Hugo já renderizou: sem JSON duplicado. */
 (function () {
   "use strict";
 
@@ -9,6 +9,7 @@
 
   var itens = Array.prototype.slice.call(lista.querySelectorAll(".item"));
   var aviso = document.getElementById("vazio");
+  var verTodas = document.getElementById("ver-todas");
 
   if (typeof L === "undefined") {
     elMapa.innerHTML =
@@ -33,7 +34,8 @@
   mapa.on("mouseout", function () { mapa.scrollWheelZoom.disable(); });
 
   var marcadores = [];
-  var limite = [];
+  var pontos = [];
+  var ultimoZoomRotulo = 0;
 
   itens.forEach(function (item) {
     var lat = parseFloat(item.dataset.lat);
@@ -44,36 +46,48 @@
     var nome = item.querySelector(".nome").textContent.trim();
     var sub = (item.querySelector(".sub") || {}).textContent || "";
     var href = item.getAttribute("href");
+    var projeto = item.dataset.tipo === "projeto";
 
     var icone = L.divIcon({
       className: "",
-      html: '<span class="pino"></span>',
-      iconSize: [18, 18],
-      iconAnchor: [9, 9],
-      popupAnchor: [0, -10]
+      html: '<span class="pino' + (projeto ? " pino-projeto" : "") + '"></span>',
+      iconSize: [20, 20],
+      iconAnchor: [10, 10],
+      popupAnchor: [0, -12]
     });
 
     var marcador = L.marker([lat, lng], {
       icon: icone,
       title: nome,
-      alt: nome,
-      riseOnHover: true
+      alt: nome + (sub ? " — " + sub.trim() : ""),
+      riseOnHover: true,
+      zIndexOffset: projeto ? 0 : 100
     }).addTo(mapa);
 
-    marcador.getElement().querySelector(".pino").style.setProperty("--c", cor);
+    var pino = marcador.getElement().querySelector(".pino");
+    if (pino) pino.style.setProperty("--c", cor);
+
+    marcador.bindTooltip(nome, {
+      permanent: true,
+      direction: "right",
+      offset: [12, 0],
+      className: "rotulo-pino",
+      opacity: 1
+    });
 
     marcador.bindPopup(
       "<strong>" + nome + "</strong>" +
-      '<span class="pop-sub">' + sub.trim() + "</span>" +
+      (sub.trim() ? '<span class="pop-sub">' + sub.trim() + "</span>" : "") +
       '<a href="' + href + '">Abrir ficha →</a>'
     );
 
     marcador.on("click", function () { destacar(item, false); });
     item.addEventListener("mouseenter", function () { destacar(item, false); });
     item.addEventListener("focus", function () { destacar(item, false); });
+    item.addEventListener("click", function () { destacar(item, true); });
 
     marcadores.push({ marcador: marcador, item: item });
-    limite.push([lat, lng]);
+    pontos.push([lat, lng]);
   });
 
   function destacar(item, abrirPopup) {
@@ -84,11 +98,25 @@
     });
   }
 
-  if (limite.length === 1) {
-    mapa.setView(limite[0], 16);
-  } else if (limite.length > 1) {
-    mapa.fitBounds(limite, { padding: [45, 45], maxZoom: 16 });
+  function enquadrar() {
+    if (pontos.length === 1) mapa.setView(pontos[0], 16);
+    else if (pontos.length > 1) mapa.fitBounds(pontos, { padding: [60, 60], maxZoom: 16 });
   }
+
+  enquadrar();
+
+  /* Esconde os rótulos quando o mapa está muito afastado, para não empilhar. */
+  function ajustarRotulos() {
+    var mostra = mapa.getZoom() >= 14;
+    if (mostra === ultimoZoomRotulo) return;
+    ultimoZoomRotulo = mostra;
+    marcadores.forEach(function (m) {
+      var rotulo = m.marcador.getTooltip();
+      if (rotulo) rotulo.getElement().style.display = mostra ? "" : "none";
+    });
+  }
+  mapa.on("zoomend", ajustarRotulos);
+  ajustarRotulos();
 
   /* ---- Filtros ---- */
   var busca = document.getElementById("busca");
@@ -128,6 +156,19 @@
         b.setAttribute("aria-pressed", b === botao ? "true" : "false");
       });
       aplicar();
+      enquadrar();
     });
   });
+
+  if (verTodas) {
+    verTodas.addEventListener("click", function () {
+      denAtual = "";
+      if (busca) busca.value = "";
+      botoes.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.dataset.den ? "false" : "true");
+      });
+      aplicar();
+      enquadrar();
+    });
+  }
 })();

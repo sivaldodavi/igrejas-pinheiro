@@ -1,0 +1,18 @@
+{{- $pagina := .pagina -}}
+{{- $paginas := .paginas -}}
+{{- $slug := $pagina.File.BaseFileName -}}
+{{- $filhas := slice -}}
+{{- range $paginas -}}
+  {{- with .Params.origem }}{{ if eq .igreja $slug }}{{ $filhas = $filhas | append . }}{{ end }}{{ end -}}
+{{- end -}}
+<a class="no" href="{{ $pagina.RelPermalink }}">
+  <span>{{ $pagina.Title }}</span>
+  {{ with $pagina.Params.origem }}<small>{{ with .nome }}{{ . }}{{ end }}{{ with $pagina.Params.fundacao }} · {{ . }}{{ end }}</small>{{ end }}
+</a>
+{{- with $filhas }}
+<ul>
+  {{- range . }}
+  <li>{{ partial "arvore-no.html" (dict "pagina" . "paginas" $paginas) }}</li>
+  {{- end }}
+</ul>
+{{- end -}}

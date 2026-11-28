@@ -24,10 +24,4 @@ A Catedral das Assembleias de Deus Missão, sede do Ministério de Pinheiro, fic
 
 A data de fundação do trabalho em Pinheiro, o nome dos primeiros obreiros, os locais onde a igreja se reuniu antes da catedral, a história das congregações e o papel do ministério na vida da cidade.
 
-## Como contribuir
-
-- Conte a história da igreja em uma contribuição no [repositório do projeto](https://github.com/sivaldodavi/igrejas-pinheiro/issues/new), indicando as fontes.
-- Envie fotos com autorização de uso e o crédito de quem fotografou.
-- Aponte correções: endereço, data de fundação, nome de pastor.
-
-Toda contribuição passa por revisão da própria igreja antes de ser publicada.
+Se você congrega ou congregou aqui, a história desta ficha começa com você. Conte pelo [repositório do projeto](https://github.com/sivaldodavi/igrejas-pinheiro/issues/new), indicando as fontes, e ela passa pela revisão da própria igreja antes de entrar no ar.

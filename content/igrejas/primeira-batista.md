@@ -18,18 +18,10 @@ fonte: "Localização conferida em mapa público. Nenhum depoimento registrado a
 
 ## O que já sabemos
 
-A Primeira Igreja Batista de Pinheiro fica na Rua Luís Domingues, no centro — na mesma rua em que a igreja presbiteriana alugou seu primeiro salão, nos anos 1990. É uma das comunidades evangélicas mais antigas em atividade na cidade, e o templo é ponto de referência de quem passa pelo comércio.
+A Primeira Igreja Batista de Pinheiro fica na Rua Luís Domingues, no centro — na mesma rua em que a igreja presbiteriana alugou seu primeiro salão, nos anos 1990.
 
 ## O que falta
 
 Quase tudo: quando a igreja começou, quem foram os primeiros membros, em que casa ou salão o trabalho se reuniu antes do templo, quem a pastoreou, que ministérios existem hoje.
 
-Esta ficha está aberta justamente para isso. Se você congrega ou congregou aqui, se tem fotos antigas, um boletim, uma ata de assembleia ou só a memória de uma festa, a história começa com você.
-
-## Como contribuir
-
-- Conte a história da igreja em uma contribuição no [repositório do projeto](https://github.com/sivaldodavi/igrejas-pinheiro/issues/new), indicando as fontes.
-- Envie fotos com autorização de uso e o crédito de quem fotografou.
-- Aponte correções: endereço, data de fundação, nome de pastor.
-
-Toda contribuição passa por revisão da própria igreja antes de ser publicada.
+Esta ficha está aberta justamente para isso. Se você congrega ou congregou aqui, se tem fotos antigas, um boletim, uma ata de assembleia ou só a memória de uma festa, a história começa com você — e passa pela revisão da própria igreja antes de entrar no ar.

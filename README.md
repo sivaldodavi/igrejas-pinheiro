@@ -42,6 +42,8 @@ O site é feito em [Hugo](https://gohugo.io): 100% estático, sem banco de dados
 
 A ficha da igreja presbiteriana foi escrita a partir do [documentário dos 31 anos da igreja](https://www.youtube.com/watch?v=bQR_LhKQ_Rw), com depoimentos de membros, filhos de membros e pastores. As outras duas estão mapeadas com endereço e coordenadas conferidos: falta a história, e é aí que você entra.
 
+**Projetos sociais** também entram no acervo e no mapa — escolinha de futebol, reforço escolar, distribuição de alimentos, curso profissionalizante —, com ou sem vínculo com uma igreja. Ainda não há nenhum cadastrado.
+
 ## Como rodar na sua máquina
 
 Precisa apenas do [Hugo](https://gohugo.io/installation/) (versão estendida não é obrigatória) e do Git.
@@ -69,25 +71,28 @@ igrejas-pinheiro/
 ├── hugo.toml                 # configuração do site (título, slogan, links)
 ├── content/
 │   ├── sobre.md              # página "Sobre o projeto"
-│   └── igrejas/
-│       ├── _index.md         # texto de abertura da lista de fichas
-│       ├── presbiteriana.md  # uma ficha = um arquivo Markdown
-│       ├── primeira-batista.md
-│       └── assembleia-de-deus-missao.md
+│   ├── igrejas/
+│   │   ├── _index.md         # texto de abertura da lista de fichas
+│   │   ├── presbiteriana.md  # uma ficha = um arquivo Markdown
+│   │   ├── primeira-batista.md
+│   │   └── assembleia-de-deus-missao.md
+│   └── projetos/
+│       └── _index.md         # projetos sociais (igreja com ou sem vínculo)
 ├── layouts/
 │   ├── index.html            # home: abertura, mapa + lista, cartões
 │   ├── _default/
 │   │   ├── baseof.html       # esqueleto de todas as páginas
 │   │   ├── single.html       # a ficha de uma igreja
 │   │   └── list.html         # a lista de fichas
-│   └── partials/             # topo, rodapé, <head>
+│   └── partials/             # topo, rodapé, <head>, árvore de origem
 ├── assets/
 │   ├── css/main.css          # todo o CSS, sem framework
 │   └── js/mapa.js            # Leaflet + OpenStreetMap e filtros
 └── static/
-    ├── images/               # fotos das igrejas
+    ├── images/               # fotos das igrejas + og.png (prévia social 1200×630)
     ├── logo.svg
-    └── favicon.svg
+    ├── favicon.svg
+    └── CNAME                 # igrejas.sivaldodavi.com.br
 ```
 
 Não há tema externo, nem Node, nem bundler: o CSS e o JS passam pelo pipeline de assets do Hugo (minificação + fingerprint) e viram arquivos estáticos.
@@ -112,6 +117,14 @@ precisao: "exata"               # "exata" ou "aproximada"
 status: "revisao"               # "publicada" depois da revisão da igreja
 resumo: "Uma frase que resume a igreja."
 fonte: "Entrevista com ..., em novembro de 2026."
+origem:                         # de onde a igreja veio
+  nome: "Missão da IPB na Baixada Maranhense"
+  igreja: ""                    # slug da igreja-mãe (ex.: "presbiteriana"); é o que monta a árvore
+ramificacoes:                   # congregações ou igrejas que nasceram desta
+  - nome: "Congregação do Bairro Novo"
+    bairro: "Bairro Novo"
+    ano: 2004
+    situacao: "ativa"
 linha_do_tempo:
   - ano: "1987"
     titulo: "Primeiro culto"
@@ -128,6 +141,33 @@ Depois disso:
 1. Abra um `hugo server` e confira a ficha no navegador.
 2. Abra um **Pull Request** — ou, se preferir não mexer em código, abra uma [issue](https://github.com/sivaldodavi/igrejas-pinheiro/issues/new) contando a história. Ela é transcrita para o site.
 3. A ficha só ganha o selo **publicada** depois que a própria igreja revisa nomes, datas e ênfases.
+
+### Projetos sociais
+
+Projetos ficam em `content/projetos/` e aparecem na home e no mapa com um marcador em losango. Podem estar ligados a uma igreja ou ser independentes:
+
+```yaml
+---
+title: "Escolinha de futebol do Bairro Novo"
+tipo: "Esporte"                 # Esporte | Educação | Assistência | Cultura ...
+vinculo: "Assembleia de Deus — Ministério de Pinheiro"   # ou vazio, se independente
+igreja: "/igrejas/assembleia-de-deus-missao/"           # opcional: link para a ficha
+publico: "Crianças e adolescentes"
+quando: "Sábados, 8h"
+bairro: "Bairro Novo"
+endereco: "Campo da praça ... — Pinheiro — MA"
+coords:
+  lat: -2.5300
+  lng: -45.0900
+precisao: "aproximada"
+resumo: "Uma frase sobre o projeto."
+fonte: "Conversa com o coordenador, em novembro de 2026."
+---
+
+## Como funciona
+
+Texto em Markdown.
+```
 
 ### Fotos
 

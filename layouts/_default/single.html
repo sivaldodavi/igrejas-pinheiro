@@ -58,6 +58,31 @@
         </dl>
       </div>
 
+      {{ with .Params.origem }}
+      <div class="bloco">
+        <h2 class="bloco-titulo">Origem</h2>
+        <p class="origem-nome">{{ .nome }}</p>
+        {{ with .nota }}<p class="fonte">{{ . }}</p>{{ end }}
+      </div>
+      {{ end }}
+
+      <div class="bloco">
+        <h2 class="bloco-titulo">Ramificações</h2>
+        {{ with .Params.ramificacoes }}
+        <ul class="ramificacoes">
+          {{ range . }}
+          <li>
+            <strong>{{ .nome }}</strong>
+            <span>{{ with .bairro }}{{ . }}{{ end }}{{ with .ano }} · desde {{ . }}{{ end }}{{ with .situacao }} · {{ . }}{{ end }}</span>
+            {{ with .obs }}<span class="ramo-obs">{{ . }}</span>{{ end }}
+          </li>
+          {{ end }}
+        </ul>
+        {{ else }}
+        <p class="fonte faltando">Nenhuma congregação ou igreja filha registrada ainda.</p>
+        {{ end }}
+      </div>
+
       {{ with .Params.doutrina }}
       <div class="bloco">
         <h2 class="bloco-titulo">O que declara</h2>
@@ -75,10 +100,61 @@
       <div class="bloco">
         <h2 class="bloco-titulo">Fontes desta ficha</h2>
         {{ with .Params.fonte }}<p class="fonte">{{ . | safeHTML }}</p>{{ else }}<p class="fonte faltando">Nenhuma fonte registrada ainda.</p>{{ end }}
-        <p class="fonte-cta">
-          Encontrou algo incorreto ou tem uma história para acrescentar?
-          <a href="{{ site.Params.github }}/issues/new" rel="noopener">Abra uma contribuição</a>.
-        </p>
+        <p class="fonte-cta">Algo incorreto ou faltando? <a href="{{ site.Params.github }}/issues/new" rel="noopener">Contribua</a>.</p>
+      </div>
+    </aside>
+  </div>
+</article>
+{{- else if eq .Section "projetos" -}}
+<article class="pagina">
+  <header class="pagina-cabeca">
+    <p class="olho">Projeto social{{ with .Params.bairro }} · {{ . }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.resumo }}<p class="resumo">{{ . }}</p>{{ end }}
+    <p class="badges">
+      <span class="badge publicada">{{ with .Params.tipo }}{{ . }}{{ else }}projeto{{ end }}</span>
+      {{ with .Params.vinculo }}<span class="badge neutro">{{ . }}</span>{{ else }}<span class="badge neutro">sem vínculo denominacional</span>{{ end }}
+    </p>
+  </header>
+
+  <div class="corpo">
+    <div class="principal">
+      {{ with .Params.foto }}
+      <figure class="foto">
+        <img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy">
+        {{ with $.Params.foto_credito }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
+      {{ end }}
+      <div class="prosa">{{ .Content }}</div>
+    </div>
+
+    <aside class="lateral">
+      <div class="bloco">
+        <h2 class="bloco-titulo">Ficha técnica</h2>
+        <dl class="dados">
+          {{ with .Params.tipo }}<dt>Tipo</dt><dd>{{ . }}</dd>{{ end }}
+          <dt>Vínculo</dt>
+          <dd>{{ with .Params.vinculo }}{{ . }}{{ else }}independente{{ end }}</dd>
+          {{ with .Params.igreja }}<dt>Igreja</dt><dd><a href="{{ . | relURL }}">ver a ficha da igreja</a></dd>{{ end }}
+          {{ with .Params.publico }}<dt>Público</dt><dd>{{ . }}</dd>{{ end }}
+          {{ with .Params.quando }}<dt>Quando</dt><dd>{{ . }}</dd>{{ end }}
+          {{ with .Params.endereco }}<dt>Endereço</dt><dd>{{ . }}</dd>{{ end }}
+          {{ with .Params.coords }}
+          <dt>Coordenadas</dt>
+          <dd>
+            {{ .lat }}, {{ .lng }}
+            {{ if eq $.Params.precisao "aproximada" }}<span class="nota">(aproximada)</span>{{ end }}
+            <a class="link-mapa" href="https://www.openstreetmap.org/?mlat={{ .lat }}&mlon={{ .lng }}#map=18/{{ .lat }}/{{ .lng }}" rel="noopener">ver no mapa</a>
+          </dd>
+          {{ end }}
+          {{ with .Params.instagram }}<dt>Instagram</dt><dd><a href="https://instagram.com/{{ . }}" rel="noopener">@{{ . }}</a></dd>{{ end }}
+          {{ with .Params.contato }}<dt>Contato</dt><dd>{{ . }}</dd>{{ end }}
+        </dl>
+      </div>
+      <div class="bloco">
+        <h2 class="bloco-titulo">Fontes</h2>
+        {{ with .Params.fonte }}<p class="fonte">{{ . | safeHTML }}</p>{{ else }}<p class="fonte faltando">Nenhuma fonte registrada ainda.</p>{{ end }}
+        <p class="fonte-cta">Algo incorreto ou faltando? <a href="{{ site.Params.github }}/issues/new" rel="noopener">Contribua</a>.</p>
       </div>
     </aside>
   </div>

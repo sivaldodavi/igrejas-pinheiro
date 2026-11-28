@@ -1,25 +1,39 @@
 {{ define "main" }}
 <article class="pagina pagina-prosa">
   <header class="pagina-cabeca">
-    <p class="olho">Acervo</p>
+    <p class="olho">{{ if eq .Section "projetos" }}Trabalho social{{ else }}Acervo{{ end }}</p>
     <h1>{{ .Title }}</h1>
     {{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
   </header>
 
+  {{ if .Pages }}
   <div class="grade">
     {{ range .Pages.ByTitle }}
-    <a class="cartao den-{{ .Params.denominacao | urlize }}" href="{{ .RelPermalink }}">
-      <span class="cartao-den">{{ .Params.denominacao }}</span>
+    <a class="cartao{{ if eq .Section "projetos" }} projeto{{ else }} den-{{ .Params.denominacao | urlize }}{{ end }}" href="{{ .RelPermalink }}">
+      <span class="cartao-den">{{ if eq .Section "projetos" }}{{ with .Params.tipo }}{{ . }}{{ else }}Projeto{{ end }}{{ else }}{{ .Params.denominacao }}{{ end }}</span>
       <h3>{{ .Title }}</h3>
       <p>{{ .Params.resumo }}</p>
-      <span class="cartao-meta">{{ with .Params.bairro }}{{ . }}{{ end }}{{ with .Params.fundacao }} · desde {{ . }}{{ end }}</span>
+      <span class="cartao-meta">{{ if eq .Section "projetos" }}{{ with .Params.vinculo }}{{ . }}{{ else }}sem vínculo denominacional{{ end }}{{ else }}{{ with .Params.bairro }}{{ . }}{{ end }}{{ with .Params.fundacao }} · desde {{ . }}{{ end }}{{ end }}</span>
     </a>
     {{ end }}
   </div>
+  {{ else }}
+  <p class="lead">Nenhum projeto cadastrado ainda. Escolinhas de futebol, reforço escolar, distribuição de alimentos, cursos — se você conhece um trabalho social cristão em Pinheiro, ele cabe aqui.</p>
+  <div class="acoes">
+    <a class="botao" href="{{ site.Params.github }}/issues/new" rel="noopener">Cadastrar um projeto</a>
+  </div>
+  {{ end }}
 
-  <p class="fonte-cta">
-    Falta a sua igreja aqui?
-    <a href="{{ site.Params.github }}/issues/new" rel="noopener">Envie a história</a>.
-  </p>
+  {{ if eq .Section "igrejas" }}
+  <section class="arvore-secao">
+    <h2>Árvore de origem</h2>
+    <p class="lead">Quem plantou quem. Igrejas que nasceram de outra aparecem abaixo da mãe; as que chegaram por missão ou se organizaram sozinhas aparecem como raiz.</p>
+    {{ partial "arvore.html" . }}
+  </section>
+  {{ end }}
+
+  {{ if eq .Section "igrejas" }}
+  <p class="fonte-cta">Falta a sua igreja aqui? <a href="{{ site.Params.github }}/issues/new" rel="noopener">Envie a história</a>.</p>
+  {{ end }}
 </article>
 {{ end }}

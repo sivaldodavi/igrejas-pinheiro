@@ -1,5 +1,7 @@
 {{ define "main" }}
 {{- $igrejas := where site.RegularPages "Section" "igrejas" -}}
+{{- $projetos := where site.RegularPages "Section" "projetos" -}}
+{{- $itens := $igrejas | append $projetos -}}
 {{- $publicadas := where $igrejas "Params.status" "publicada" -}}
 {{- $bairros := slice -}}
 {{- $anos := slice -}}
@@ -9,19 +11,19 @@
 {{- end -}}
 <section class="abertura">
   <p class="olho">Pinheiro · Maranhão · Baixada Maranhense</p>
-  <h1>Cada igreja guarda uma história, uma doutrina e uma forma de governo. Aqui ficam registradas.</h1>
+  <h1>Cada igreja guarda uma história.</h1>
   <p class="slogan">{{ site.Params.slogan }}</p>
   <div class="numeros">
-    <div><strong>{{ len $igrejas }}</strong>igrejas no mapa</div>
+    <div><strong>{{ len $igrejas }}</strong>{{ if eq (len $igrejas) 1 }}igreja no mapa{{ else }}igrejas no mapa{{ end }}</div>
     <div><strong>{{ len $publicadas }}</strong>{{ if eq (len $publicadas) 1 }}ficha com história{{ else }}fichas com história{{ end }}</div>
-        <div><strong>{{ len (uniq $bairros) }}</strong>{{ if eq (len (uniq $bairros)) 1 }}bairro{{ else }}bairros{{ end }}</div>
+    <div><strong>{{ len (uniq $bairros) }}</strong>{{ if eq (len (uniq $bairros)) 1 }}bairro{{ else }}bairros{{ end }}</div>
     <div><strong>{{ if $anos }}{{ index (sort $anos) 0 }}{{ else }}—{{ end }}</strong>primeiro registro</div>
   </div>
 </section>
 
 <section id="mapa" class="explorar" aria-label="Mapa e lista de igrejas">
   <div class="lista">
-    <h2 class="lista-titulo">Igrejas mapeadas</h2>
+    <h2 class="lista-titulo">{{ if $projetos }}No mapa{{ else }}Igrejas mapeadas{{ end }}</h2>
     <label class="campo">Buscar
       <input type="search" id="busca" placeholder="Nome, bairro ou denominação" autocomplete="off">
     </label>
@@ -30,37 +32,52 @@
       <button type="button" data-den="Presbiteriana" aria-pressed="false">Presbiteriana</button>
       <button type="button" data-den="Batista" aria-pressed="false">Batista</button>
       <button type="button" data-den="Assembleia de Deus" aria-pressed="false">Assembleia de Deus</button>
+      {{- if $projetos }}
+      <button type="button" data-den="Projetos" aria-pressed="false">Projetos</button>
+      {{- end }}
     </div>
     <ul class="itens" id="itens">
       {{- range $igrejas.ByTitle }}
       <li>
         <a class="item den-{{ .Params.denominacao | urlize }}" href="{{ .RelPermalink }}"
            data-lat="{{ with .Params.coords }}{{ .lat }}{{ end }}" data-lng="{{ with .Params.coords }}{{ .lng }}{{ end }}"
-           data-den="{{ .Params.denominacao }}" data-slug="{{ .File.BaseFileName }}">
+           data-den="{{ .Params.denominacao }}" data-tipo="igreja">
           <span class="nome">{{ .Title }}</span>
-          <span class="sub">{{ with .Params.denominacao }}{{ . }}{{ end }}{{ with .Params.bairro }} · {{ . }}{{ end }}</span>
+          <span class="sub">{{ .Params.denominacao }}{{ with .Params.bairro }} · {{ . }}{{ end }}</span>
           <span class="tags">{{ with .Params.fundacao }}desde {{ . }}{{ else }}sem data de fundação{{ end }}{{ if eq .Params.status "revisao" }} · ficha em revisão{{ end }}</span>
         </a>
       </li>
       {{- end }}
+      {{- range $projetos.ByTitle }}
+      <li>
+        <a class="item den-projeto projeto" href="{{ .RelPermalink }}"
+           data-lat="{{ with .Params.coords }}{{ .lat }}{{ end }}" data-lng="{{ with .Params.coords }}{{ .lng }}{{ end }}"
+           data-den="Projetos" data-tipo="projeto">
+          <span class="nome">{{ .Title }}</span>
+          <span class="sub">{{ with .Params.tipo }}{{ . }}{{ end }}{{ with .Params.vinculo }} · {{ . }}{{ end }}</span>
+          <span class="tags">projeto social</span>
+        </a>
+      </li>
+      {{- end }}
     </ul>
-    <p class="vazio" id="vazio" hidden>Nenhuma igreja corresponde aos filtros.</p>
+    <p class="vazio" id="vazio" hidden>Nenhum resultado para os filtros.</p>
   </div>
 
   <div class="mapa-col">
     <div class="barra-mapa">
       <span>Pinheiro — MA</span>
-      <span class="barra-nota">arraste e aproxime para ver cada ponto</span>
+      <button type="button" id="ver-todas" class="barra-acao">Ver todas</button>
     </div>
     <div id="mapa" class="mapa" role="application" aria-label="Mapa com a localização das igrejas">
       <noscript>
-        <p class="mapa-semjs">O mapa interativo precisa de JavaScript. Os endereços estão na lista ao lado e em cada ficha.</p>
+        <p class="mapa-semjs">O mapa precisa de JavaScript. Os endereços estão na lista e nas fichas.</p>
       </noscript>
     </div>
     <div class="legenda">
       <span style="--c: var(--presb)">Presbiteriana</span>
       <span style="--c: var(--batista)">Batista</span>
       <span style="--c: var(--ad)">Assembleia de Deus</span>
+      {{- if $projetos }}<span style="--c: var(--projeto)" class="legenda-projeto">Projeto social</span>{{ end }}
       <span class="legenda-fonte">Base cartográfica © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></span>
     </div>
   </div>
@@ -68,7 +85,6 @@
 
 <section class="secao" id="fichas">
   <h2>Fichas</h2>
-  <p class="lead">Cada ficha reúne o que a igreja conta sobre a própria origem, o que declara crer e como se organiza — com a fonte de cada informação.</p>
   <div class="grade">
     {{- range $igrejas.ByTitle }}
     <a class="cartao den-{{ .Params.denominacao | urlize }}" href="{{ .RelPermalink }}">
@@ -79,6 +95,27 @@
     </a>
     {{- end }}
   </div>
+</section>
+
+<section class="secao" id="projetos">
+  <h2>Projetos sociais</h2>
+  {{- if $projetos }}
+  <div class="grade">
+    {{- range $projetos.ByTitle }}
+    <a class="cartao projeto" href="{{ .RelPermalink }}">
+      <span class="cartao-den">{{ with .Params.tipo }}{{ . }}{{ else }}Projeto{{ end }}</span>
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Params.resumo }}</p>
+      <span class="cartao-meta">{{ with .Params.vinculo }}{{ . }}{{ else }}sem vínculo denominacional{{ end }}{{ with .Params.bairro }} · {{ . }}{{ end }}</span>
+    </a>
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="lead">Escolinha de futebol, reforço escolar, sopa no sábado, curso de corte e costura: trabalho social cristão feito em Pinheiro, com ou sem vínculo com uma igreja. Nenhum projeto cadastrado ainda.</p>
+  <div class="acoes">
+    <a class="botao" href="{{ site.Params.github }}/issues/new" rel="noopener">Cadastrar um projeto</a>
+  </div>
+  {{- end }}
 </section>
 
 <section class="secao contribuir" id="contribuir">

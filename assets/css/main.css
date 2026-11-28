@@ -1,7 +1,7 @@
 :root {
   --papel: #eceee8; --papel-2: #e2e6de; --branco: #f7f8f5;
   --tinta: #1c2b2e; --tinta-suave: #55645f; --linha: #c5ccc4;
-  --presb: #7a3e6b; --batista: #a24d2b; --ad: #2d5e46; --outra: #6a5a7d;
+  --presb: #7a3e6b; --batista: #a24d2b; --ad: #2d5e46; --outra: #6a5a7d; --projeto: #2b4b7c;
   --foco: #2b4b7c;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -13,6 +13,7 @@
 .den-presbiteriana { --c: var(--presb); }
 .den-batista { --c: var(--batista); }
 .den-assembleia-de-deus { --c: var(--ad); }
+.den-projeto { --c: var(--projeto); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
@@ -80,7 +81,11 @@ h3.subtitulo, h2.subtitulo { font-family: var(--serif); font-weight: 500; font-s
 
 .mapa-col { display: flex; flex-direction: column; min-width: 0; background: var(--papel-2); }
 .barra-mapa { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; padding: .65rem 1rem; border-bottom: 1px solid var(--linha); font-size: .88rem; color: var(--tinta-suave); }
-.barra-nota { opacity: .85; }
+.barra-acao {
+  font: inherit; font-size: .82rem; padding: .15rem .6rem; border-radius: 999px;
+  border: 1px solid var(--linha); background: var(--branco); color: var(--tinta); cursor: pointer;
+}
+.barra-acao:hover { border-color: var(--tinta-suave); }
 .mapa { height: 540px; width: 100%; background: var(--papel-2); }
 .mapa-semjs { padding: 1.5rem; }
 .legenda { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; padding: .65rem 1rem; font-size: .85rem; color: var(--tinta-suave); border-top: 1px solid var(--linha); }
@@ -89,7 +94,14 @@ h3.subtitulo, h2.subtitulo { font-family: var(--serif); font-weight: 500; font-s
 .legenda .legenda-fonte::before { display: none; }
 
 /* Pinos do mapa */
-.pino { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--c); border: 3px solid var(--papel); box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.pino { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--c); border: 3px solid var(--papel); box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.pino-projeto { border-radius: 3px; transform: rotate(45deg); width: 16px; height: 16px; margin: 2px; }
+.rotulo-pino {
+  background: rgba(247,248,245,.94); border: 1px solid var(--linha); border-radius: 4px;
+  color: var(--tinta); font-family: var(--sans); font-size: 11.5px; line-height: 1.2;
+  padding: 2px 6px; box-shadow: 0 1px 2px rgba(0,0,0,.12); white-space: nowrap;
+}
+.rotulo-pino::before { display: none; }
 .pino.ativo { width: 24px; height: 24px; margin: -3px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent), 0 1px 4px rgba(0,0,0,.35); }
 .leaflet-container { font-family: var(--sans); background: var(--papel-2); }
 .leaflet-popup-content { margin: .7rem .9rem; font-size: .92rem; line-height: 1.4; }
@@ -173,6 +185,28 @@ h3.subtitulo, h2.subtitulo { font-family: var(--serif); font-weight: 500; font-s
 footer { border-top: 1px solid var(--linha); padding: 1.5rem clamp(1rem, 4vw, 3rem); font-size: .87rem; color: var(--tinta-suave); }
 footer p { margin: 0 0 .5rem; max-width: 70ch; }
 .rodape-slogan { font-family: var(--serif); font-style: italic; color: var(--tinta); }
+
+/* Origem e ramificações */
+.origem-nome { font-family: var(--serif); font-size: 1.02rem; margin: 0 0 .2rem; }
+.ramificacoes { list-style: none; padding: 0; margin: 0; }
+.ramificacoes li { padding: .5rem 0; border-bottom: 1px solid var(--linha); font-size: .9rem; }
+.ramificacoes strong { font-family: var(--serif); font-weight: 600; display: block; font-size: 1rem; }
+.ramificacoes span { display: block; color: var(--tinta-suave); font-size: .84rem; }
+.ramo-obs { margin-top: .15rem; }
+
+/* Árvore de origem */
+.arvore-secao { margin-top: 3rem; border-top: 1px solid var(--linha); padding-top: 2rem; }
+.arvore, .arvore ul { list-style: none; margin: 0; padding: 0 0 0 1.4rem; border-left: 1px solid var(--linha); }
+.arvore { padding-left: 0; border-left: 0; }
+.arvore li { position: relative; padding: .3rem 0 .3rem .2rem; }
+.arvore ul li::before { content: ""; position: absolute; left: -1.4rem; top: 1.35rem; width: 1.2rem; border-top: 1px solid var(--linha); }
+.arvore .no {
+  display: inline-block; background: var(--branco); border: 1px solid var(--linha);
+  border-radius: 8px; padding: .45rem .8rem; text-decoration: none; color: var(--tinta);
+  font-family: var(--serif); font-size: 1.02rem; line-height: 1.2;
+}
+.arvore .no:hover { border-color: var(--tinta-suave); }
+.arvore .no small { display: block; font-family: var(--sans); font-size: .8rem; color: var(--tinta-suave); margin-top: .1rem; }
 
 @media (max-width: 900px) {
   .explorar { grid-template-columns: 1fr; }

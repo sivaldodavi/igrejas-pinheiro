@@ -17,7 +17,10 @@ foto: "/images/presbiteriana.webp"
 foto_credito: "Fachada do templo, na Avenida Presidente Dutra."
 instagram: "presbiterianapinheiro"
 descricao: "História da Igreja Presbiteriana de Pinheiro (MA): chegada dos missionários em 1991, os primeiros lugares de culto, a construção do templo e a organização como igreja."
-fonte: "Documentário dos 31 anos da igreja, com depoimentos de membros e pastores (<a href=\"https://www.youtube.com/watch?v=bQR_LhKQ_Rw\" rel=\"noopener\">YouTube</a>); perfil <a href=\"https://instagram.com/presbiterianapinheiro\" rel=\"noopener\">@presbiterianapinheiro</a>."
+fonte: 'Documentário dos 31 anos da igreja, com depoimentos de membros e pastores (<a href="https://www.youtube.com/watch?v=bQR_LhKQ_Rw" rel="noopener">YouTube</a>); perfil <a href="https://instagram.com/presbiterianapinheiro" rel="noopener">@presbiterianapinheiro</a>.'
+origem:
+  nome: "Missão da Igreja Presbiteriana do Brasil na Baixada Maranhense"
+  nota: "A igreja nasceu como congregação ligada à junta de missões e só em 1999 foi organizada como igreja."
 linha_do_tempo:
   - ano: "1991"
     titulo: "A missão chega à Baixada"
@@ -79,6 +82,3 @@ Em 1999, a congregação foi organizada como igreja: passou a ter consistório p
 
 A igreja é conduzida pelo reverendo Francisco Vaz, membro mais antigo da comunidade, e segue na Avenida Presidente Dutra. Ao completar 31 anos, reuniu dezenas de depoimentos de quem passou por seus bancos: gente que se converteu ali, que aprendeu a pregar ali, que saiu e voltou. Muitos repetem a mesma frase — a de que esta igreja continua sendo a sua casa.
 
-## Sobre esta ficha
-
-O texto foi escrito a partir do documentário comemorativo, com depoimentos de membros, filhos de membros e pastores. Onde a fala não era precisa sobre uma data, a ficha prefere dizer "por volta de" a inventar um número — o caso da passagem pelo quintal do irmão Tarcísio, que os depoimentos não datam. Correções da própria comunidade são bem-vindas: este é um registro em construção.
