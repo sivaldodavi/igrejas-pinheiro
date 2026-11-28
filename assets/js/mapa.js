@@ -48,11 +48,13 @@
     var rotulo = (item.dataset.rotulo || "").trim() || nome;
     var sub = (item.querySelector(".sub") || {}).textContent || "";
     var href = item.getAttribute("href");
-    var projeto = item.dataset.tipo === "projeto";
+    var tipo = item.dataset.tipo;
+    var projeto = tipo === "projeto" || tipo === "graca";
+    var classePino = tipo === "graca" ? " pino-graca" : projeto ? " pino-projeto" : "";
 
     var icone = L.divIcon({
       className: "",
-      html: '<span class="pino' + (projeto ? " pino-projeto" : "") + '"></span>',
+      html: '<span class="pino' + classePino + '"></span>',
       iconSize: [20, 20],
       iconAnchor: [10, 10],
       popupAnchor: [0, -12]

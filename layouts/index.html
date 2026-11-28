@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{- $igrejas := where site.RegularPages "Section" "igrejas" -}}
 {{- $projetos := where site.RegularPages "Section" "projetos" -}}
+{{- $graca := where site.RegularPages "Section" "graca-comum" -}}
 {{- $itens := $igrejas | append $projetos -}}
 {{- $publicadas := where $igrejas "Params.status" "publicada" -}}
 {{- $bairros := slice -}}
@@ -23,7 +24,7 @@
 
 <section id="mapa" class="explorar" aria-label="Mapa e lista de igrejas">
   <div class="lista">
-    <h2 class="lista-titulo">{{ if $projetos }}No mapa{{ else }}Igrejas mapeadas{{ end }}</h2>
+    <h2 class="lista-titulo">{{ if or $projetos $graca }}No mapa{{ else }}Igrejas mapeadas{{ end }}</h2>
     <label class="campo">Buscar
       <input type="search" id="busca" placeholder="Nome, bairro ou denominação" autocomplete="off">
     </label>
@@ -35,6 +36,9 @@
       <button type="button" data-den="Adventista" aria-pressed="false">Adventista</button>
       {{- if $projetos }}
       <button type="button" data-den="Projetos" aria-pressed="false">Projetos</button>
+      {{- end }}
+      {{- if $graca }}
+      <button type="button" data-den="Graça comum" aria-pressed="false">Graça comum</button>
       {{- end }}
     </div>
     <ul class="itens" id="itens">
@@ -61,6 +65,17 @@
         </a>
       </li>
       {{- end }}
+      {{- range $graca.ByTitle }}
+      <li>
+        <a class="item den-graca projeto" href="{{ .RelPermalink }}"
+           data-lat="{{ with .Params.coords }}{{ .lat }}{{ end }}" data-lng="{{ with .Params.coords }}{{ .lng }}{{ end }}"
+           data-den="Graça comum" data-tipo="graca">
+          <span class="nome">{{ .Title }}</span>
+          <span class="sub">{{ with .Params.tipo }}{{ . }}{{ end }}{{ with .Params.bairro }} · {{ . }}{{ end }}</span>
+          <span class="tags">graça comum · sem vínculo confessional</span>
+        </a>
+      </li>
+      {{- end }}
     </ul>
     <p class="vazio" id="vazio" hidden>Nenhum resultado para os filtros.</p>
   </div>
@@ -81,6 +96,7 @@
       <span style="--c: var(--ad)">Assembleia de Deus</span>
       <span style="--c: var(--adventista)">Adventista</span>
       {{- if $projetos }}<span style="--c: var(--projeto)" class="legenda-projeto">Projeto social</span>{{ end }}
+      {{- if $graca }}<span style="--c: var(--graca)" class="legenda-graca">Graça comum</span>{{ end }}
       <span class="legenda-fonte">Base cartográfica © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></span>
     </div>
   </div>
@@ -115,6 +131,28 @@
   </div>
   {{- else }}
   <p class="lead">Escolinha de futebol, reforço escolar, sopa no sábado, curso de corte e costura: trabalho social cristão feito em Pinheiro, com ou sem vínculo com uma igreja. Nenhum projeto cadastrado ainda.</p>
+  <div class="acoes">
+    <a class="botao" href="{{ site.Params.github }}/issues/new" rel="noopener">Cadastrar um projeto</a>
+  </div>
+  {{- end }}
+  <p class="fonte-cta">Projeto que faz o bem sem igreja por trás? Ele fica em <a href="{{ "/graca-comum/" | relURL }}">Graça comum em ação</a>.</p>
+</section>
+
+<section class="secao" id="graca-comum">
+  <h2>Graça comum em ação</h2>
+  {{- if $graca }}
+  <div class="grade">
+    {{- range $graca.ByTitle }}
+    <a class="cartao den-graca" href="{{ .RelPermalink }}">
+      <span class="cartao-den">{{ with .Params.tipo }}{{ . }}{{ else }}Projeto{{ end }}</span>
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Params.resumo }}</p>
+      <span class="cartao-meta">sem vínculo confessional{{ with .Params.bairro }} · {{ . }}{{ end }}</span>
+    </a>
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="lead">O bem feito em Pinheiro que não passa pela igreja: escolinha, reforço, mutirão, curso. A tradição reformada chama isso de graça comum — a bondade de Deus que sustenta a vida de todos, crentes ou não. Nenhum projeto cadastrado ainda.</p>
   <div class="acoes">
     <a class="botao" href="{{ site.Params.github }}/issues/new" rel="noopener">Cadastrar um projeto</a>
   </div>

@@ -2,6 +2,7 @@
   --papel: #eceee8; --papel-2: #e2e6de; --branco: #f7f8f5;
   --tinta: #1c2b2e; --tinta-suave: #55645f; --linha: #c5ccc4;
   --presb: #7a3e6b; --batista: #a24d2b; --ad: #2d5e46; --adventista: #1c6b73; --outra: #6a5a7d; --projeto: #2b4b7c;
+  --graca: #8a6a1f;
   --foco: #2b4b7c;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -15,6 +16,7 @@
 .den-assembleia-de-deus { --c: var(--ad); }
 .den-adventista { --c: var(--adventista); }
 .den-projeto { --c: var(--projeto); }
+.den-graca { --c: var(--graca); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
@@ -104,6 +106,8 @@ h3.subtitulo, h2.subtitulo { font-family: var(--serif); font-weight: 500; font-s
 /* Pinos do mapa */
 .pino { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--c); border: 3px solid var(--papel); box-shadow: 0 1px 4px rgba(0,0,0,.35); }
 .pino-projeto { border-radius: 3px; transform: rotate(45deg); width: 16px; height: 16px; margin: 2px; }
+/* Graça comum: mesmo losango dos projetos, vazado — não é obra de igreja. */
+.pino-graca { border-radius: 3px; transform: rotate(45deg); width: 15px; height: 15px; margin: 2px; background: var(--branco); border: 2.5px solid var(--c); }
 .rotulo-pino {
   background: rgba(247,248,245,.94); border: 1px solid var(--linha); border-radius: 4px;
   color: var(--tinta); font-family: var(--sans); font-size: 11.5px; line-height: 1.2;
@@ -225,6 +229,12 @@ footer p { margin: 0 0 .5rem; max-width: 70ch; }
   .topo { position: static; }
   html { scroll-padding-top: 1rem; }
   .legenda .legenda-fonte { margin-left: 0; }
+}
+
+@media (max-width: 600px) {
+  .topo nav { gap: .15rem .85rem; font-size: .9rem; }
+  /* O GitHub aparece no rodapé; no topo, espremeria o menu em duas linhas. */
+  .topo nav a[href*="github.com"] { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

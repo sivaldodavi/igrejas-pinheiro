@@ -105,15 +105,17 @@
     </aside>
   </div>
 </article>
-{{- else if eq .Section "projetos" -}}
+{{- else if or (eq .Section "projetos") (eq .Section "graca-comum") -}}
+{{- $graca := eq .Section "graca-comum" -}}
 <article class="pagina">
   <header class="pagina-cabeca">
-    <p class="olho">Projeto social{{ with .Params.bairro }} · {{ . }}{{ end }}</p>
+    <p class="olho">{{ if $graca }}Graça comum em ação{{ else }}Projeto social{{ end }}{{ with .Params.bairro }} · {{ . }}{{ end }}</p>
     <h1>{{ .Title }}</h1>
     {{ with .Params.resumo }}<p class="resumo">{{ . }}</p>{{ end }}
+    {{ if $graca }}<p class="nota">Sem vínculo com igreja ou denominação — registrado como graça comum em ação.</p>{{ end }}
     <p class="badges">
       <span class="badge publicada">{{ with .Params.tipo }}{{ . }}{{ else }}projeto{{ end }}</span>
-      {{ with .Params.vinculo }}<span class="badge neutro">{{ . }}</span>{{ else }}<span class="badge neutro">sem vínculo denominacional</span>{{ end }}
+      {{ if $graca }}<span class="badge neutro">sem vínculo confessional</span>{{ else }}{{ with .Params.vinculo }}<span class="badge neutro">{{ . }}</span>{{ else }}<span class="badge neutro">sem vínculo denominacional</span>{{ end }}{{ end }}
     </p>
   </header>
 
@@ -134,7 +136,7 @@
         <dl class="dados">
           {{ with .Params.tipo }}<dt>Tipo</dt><dd>{{ . }}</dd>{{ end }}
           <dt>Vínculo</dt>
-          <dd>{{ with .Params.vinculo }}{{ . }}{{ else }}independente{{ end }}</dd>
+          <dd>{{ if $graca }}nenhum{{ else }}{{ with .Params.vinculo }}{{ . }}{{ else }}independente{{ end }}{{ end }}</dd>
           {{ with .Params.igreja }}<dt>Igreja</dt><dd><a href="{{ . | relURL }}">ver a ficha da igreja</a></dd>{{ end }}
           {{ with .Params.publico }}<dt>Público</dt><dd>{{ . }}</dd>{{ end }}
           {{ with .Params.quando }}<dt>Quando</dt><dd>{{ . }}</dd>{{ end }}

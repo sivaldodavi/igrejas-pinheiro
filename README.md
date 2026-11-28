@@ -46,6 +46,8 @@ A ficha da igreja presbiteriana foi escrita a partir do [documentário dos 31 an
 
 **Projetos sociais** também entram no acervo e no mapa — escolinha de futebol, reforço escolar, distribuição de alimentos, curso profissionalizante —, com ou sem vínculo com uma igreja. Ainda não há nenhum cadastrado.
 
+E há a outra metade do bem feito na cidade: **Graça comum em ação**, a parte do acervo para projetos que **não são cristãos nem ligados a igreja** — escolinha, reforço, mutirão, curso. A tradição reformada chama de graça comum a bondade de Deus que sustenta e faz florescer a vida de todos, crentes ou não; esses projetos entram registrados como são, sem serem apresentados como obra cristã. Também ainda não há nenhum cadastrado.
+
 ## Como rodar na sua máquina
 
 Precisa apenas do [Hugo](https://gohugo.io/installation/) (versão estendida não é obrigatória) e do Git.
@@ -78,8 +80,10 @@ igrejas-pinheiro/
 │   │   ├── presbiteriana.md  # uma ficha = um arquivo Markdown
 │   │   ├── primeira-batista.md
 │   │   └── assembleia-de-deus-missao.md
-│   └── projetos/
-│       └── _index.md         # projetos sociais (igreja com ou sem vínculo)
+│   ├── projetos/
+│   │   └── _index.md         # projetos sociais (igreja com ou sem vínculo)
+│   └── graca-comum/
+│       └── _index.md         # projetos sem vínculo confessional (graça comum)
 ├── layouts/
 │   ├── index.html            # home: abertura, mapa + lista, cartões
 │   ├── _default/
@@ -171,6 +175,31 @@ fonte: "Conversa com o coordenador, em novembro de 2026."
 
 Texto em Markdown.
 ```
+
+### Graça comum em ação
+
+Projetos **sem vínculo confessional** ficam em `content/graca-comum/`, com página própria, marcador vazado no mapa e filtro “Graça comum”. O critério é negativo: se o projeto é assumidamente cristão ou tem igreja por trás, ele vai para `content/projetos/`; se é só gente fazendo o bem, vai para cá.
+
+```yaml
+---
+title: "Nome do projeto"
+tipo: "Esporte"                 # Esporte | Educação | Assistência | Cultura ...
+bairro: "Centro"
+endereco: "Rua ... — Pinheiro — MA"
+coords:
+  lat: -2.5300
+  lng: -45.0900
+precisao: "aproximada"
+resumo: "Uma frase sobre o projeto."
+fonte: "Como se soube do projeto, em novembro de 2026."
+---
+
+## Como funciona
+
+Texto em Markdown.
+```
+
+Não há campo de vínculo: por definição, esses projetos não têm igreja nem denominação por trás.
 
 ### Fotos
 
