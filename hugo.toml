@@ -1,4 +1,4 @@
-baseURL = "https://igrejas.sivaldodavi.com.br/"
+baseURL = "https://pinheiro-igrejas.tecnocivismo.com.br/"
 locale = "pt-BR"
 defaultContentLanguage = "pt"
 title = "Igrejas de Pinheiro"
@@ -7,7 +7,7 @@ enableRobotsTXT = true
 [params]
   slogan = "Documentando a história do Evangelho em Pinheiro, no Maranhão, através das igrejas (e projetos) locais."
   descricao = "Mapa, história, doutrina e organização das igrejas evangélicas de Pinheiro, Maranhão."
-  github = "https://github.com/sivaldodavi/igrejas-pinheiro"
+  github = "https://github.com/tecnocivismo/igrejas-pinheiro"
   instagram = "https://instagram.com/presbiterianapinheiro"
 
 [markup.goldmark.renderer]

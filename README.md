@@ -7,12 +7,12 @@
 **Documentando a história do Evangelho em Pinheiro, no Maranhão, através das igrejas (e projetos) locais.**
 
 [![Hugo](https://img.shields.io/badge/Hugo-0.170-ff4088?logo=hugo&logoColor=white)](https://gohugo.io)
-[![Site estático](https://img.shields.io/badge/site-100%25%20est%C3%A1tico-2d5e46)](https://igrejas.sivaldodavi.com.br)
+[![Site estático](https://img.shields.io/badge/site-100%25%20est%C3%A1tico-2d5e46)](https://pinheiro-igrejas.tecnocivismo.com.br)
 [![Licença do conteúdo](https://img.shields.io/badge/conte%C3%BAdo-CC%20BY--SA%204.0-1c2b2e)](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br)
 [![Licença do código](https://img.shields.io/badge/c%C3%B3digo-MIT-7a3e6b)](LICENSE)
-[![Contribuições](https://img.shields.io/badge/contribui%C3%A7%C3%B5es-bem--vindas-a24d2b)](https://github.com/sivaldodavi/igrejas-pinheiro/issues/new)
+[![Contribuições](https://img.shields.io/badge/contribui%C3%A7%C3%B5es-bem--vindas-a24d2b)](https://github.com/tecnocivismo/igrejas-pinheiro/issues/new)
 
-[**Ver o site**](https://igrejas.sivaldodavi.com.br) · [Fichas](https://igrejas.sivaldodavi.com.br/igrejas/) · [Sobre o projeto](https://igrejas.sivaldodavi.com.br/sobre/)
+[**Ver o site**](https://pinheiro-igrejas.tecnocivismo.com.br) · [Fichas](https://pinheiro-igrejas.tecnocivismo.com.br/igrejas/) · [Sobre o projeto](https://pinheiro-igrejas.tecnocivismo.com.br/sobre/)
 
 </div>
 
@@ -24,7 +24,7 @@ Um acervo aberto das igrejas evangélicas de **Pinheiro, Maranhão** — a maior
 
 Para cada igreja, o site reúne quatro coisas: **onde ela fica** (num mapa de verdade, com coordenadas), **de onde veio** (a história contada por quem viveu), **o que declara crer** e **como se organiza**. Cada informação traz a fonte de onde saiu. Quando um dado não foi confirmado, a ficha diz isso em vez de preencher com suposição.
 
-O site é feito em [Hugo](https://gohugo.io): 100% estático, sem banco de dados, sem back-end, sem rastreamento. Um `git push` na `main` dispara o build no GitHub Actions e publica em [igrejas.sivaldodavi.com.br](https://igrejas.sivaldodavi.com.br).
+O site é feito em [Hugo](https://gohugo.io): 100% estático, sem banco de dados, sem back-end, sem rastreamento. Um `git push` na `main` dispara o build no GitHub Actions e publica em [pinheiro-igrejas.tecnocivismo.com.br](https://pinheiro-igrejas.tecnocivismo.com.br).
 
 <div align="center">
   <img src="static/images/presbiteriana.webp" alt="Fachada da Igreja Presbiteriana de Pinheiro" width="380">
@@ -53,7 +53,7 @@ E há a outra metade do bem feito na cidade: **Graça comum em ação**, a parte
 Precisa apenas do [Hugo](https://gohugo.io/installation/) (versão estendida não é obrigatória) e do Git.
 
 ```bash
-git clone https://github.com/sivaldodavi/igrejas-pinheiro.git
+git clone https://github.com/tecnocivismo/igrejas-pinheiro.git
 cd igrejas-pinheiro
 hugo server
 ```
@@ -98,7 +98,7 @@ igrejas-pinheiro/
     ├── images/               # fotos das igrejas + og.png (prévia social 1200×630)
     ├── logo.svg
     ├── favicon.svg
-    └── CNAME                 # igrejas.sivaldodavi.com.br
+    └── CNAME                 # pinheiro-igrejas.tecnocivismo.com.br
 ```
 
 Não há tema externo, nem Node, nem bundler: o CSS e o JS passam pelo pipeline de assets do Hugo (minificação + fingerprint) e viram arquivos estáticos.
@@ -146,7 +146,7 @@ Texto em Markdown, com as fontes citadas no fim.
 Depois disso:
 
 1. Abra um `hugo server` e confira a ficha no navegador.
-2. Abra um **Pull Request** — ou, se preferir não mexer em código, abra uma [issue](https://github.com/sivaldodavi/igrejas-pinheiro/issues/new) contando a história. Ela é transcrita para o site.
+2. Abra um **Pull Request** — ou, se preferir não mexer em código, abra uma [issue](https://github.com/tecnocivismo/igrejas-pinheiro/issues/new) contando a história. Ela é transcrita para o site.
 3. A ficha só ganha o selo **publicada** depois que a própria igreja revisa nomes, datas e ênfases.
 
 ### Projetos sociais
