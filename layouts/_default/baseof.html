@@ -2,12 +2,16 @@
 <html lang="pt-BR">
 {{ partial "head.html" . }}
 <body>
+<div class="page">
+<div class="wrap">
 <a class="pular" href="#inicio">Pular para o conteúdo</a>
 {{ partial "topo.html" . }}
 <main id="inicio">
   {{ block "main" . }}{{ end }}
 </main>
 {{ partial "rodape.html" . }}
+</div>
+</div>
 {{ block "scripts" . }}{{ end }}
 </body>
 </html>
