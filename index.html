@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Igrejas de Pinheiro · tecno civismo</title>
+<meta name="description" content="Mapa, história e organização das igrejas evangélicas de Pinheiro, Maranhão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha512-Zcn6bjR/8RZbLEpLIeOwNtzREBAJnUKESxces60Mpoj+2okopSAcSUIUOseddDm0cxnGQzxIR7vJgsLZbdLE3w==" crossorigin="">
+<style>
+:root {
+  --bg: #111110; --page: #1C1C1A; --surface: #242422; --text: #EAE6DF; --muted: #A4A194; --line: #3A3A36;
+  --ig: #5c8f74; --ig-light: #8fbfa5; --ig-surface: #1d2624; --ig-line: #2b3a3d; --ig-card: #1a2321;
+  --gold: #c9a227;
+  /* cores de denominação, adaptadas ao fundo escuro a partir da paleta do site */
+  --presb: #b07ca3; --batista: #d98b63; --ad: #6fae8c; --adventista: #63b8c2; --projeto: #7f9fd6; --graca: #d4b15a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; line-height: 1.6; font-size: 16px; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+button, input { font: inherit; }
+:focus-visible { outline: 2px solid var(--ig-light); outline-offset: 3px; }
+.page { background: var(--ig-surface); min-height: 100vh; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+/* topo */
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--ig-line); position: sticky; top: 0; z-index: 500; background: var(--ig-surface); }
+.marca { display: inline-flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 800; letter-spacing: -.03em; }
+.marca .sub { color: var(--ig-light); }
+.topo nav { display: flex; gap: 20px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
+.topo nav a:hover { color: var(--text); }
+.parte { font-size: 12px; color: var(--muted); font-weight: 600; }
+.parte a { color: var(--ig-light); }
+
+/* abertura */
+.abertura { padding: 80px 0 56px; border-bottom: 1px solid var(--ig-line); }
+.olho { margin-bottom: 14px; color: var(--ig-light); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.abertura h1 { max-width: 14ch; font-size: clamp(44px, 7vw, 78px); font-weight: 800; letter-spacing: -.06em; line-height: .98; margin-bottom: 20px; }
+.slogan { max-width: 60ch; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
+.numeros > div { border-top: 2px solid var(--ig); padding-top: 14px; color: var(--muted); font-size: 13px; }
+.numeros strong { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.04em; color: var(--text); line-height: 1.1; }
+
+/* secoes */
+.secao { padding: 64px 0; border-bottom: 1px solid var(--ig-line); }
+.secao h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 800; letter-spacing: -.04em; margin-bottom: 22px; }
+.lead { max-width: 62ch; color: var(--muted); font-size: 16px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.botao { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border: 1px solid var(--ig-light); background: var(--ig-light); color: var(--ig-surface); font-size: 14px; font-weight: 700; }
+.botao.secundario { background: transparent; color: var(--ig-light); }
+.fonte-cta { margin-top: 18px; color: var(--muted); font-size: 14px; }
+.fonte-cta a { color: var(--ig-light); }
+
+/* explorar: lista + mapa */
+.explorar { display: grid; grid-template-columns: 1fr 1.35fr; gap: 16px; padding: 56px 0; border-bottom: 1px solid var(--ig-line); }
+.lista { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.lista-titulo { font-size: 26px; font-weight: 800; letter-spacing: -.035em; }
+.campo { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.campo input { background: var(--ig-card); color: var(--text); border: 1px solid var(--ig-line); padding: 11px 14px; font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.campo input::placeholder { color: #7d7a70; }
+.campo input:focus { outline: 2px solid var(--ig-light); outline-offset: 1px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtros button { background: transparent; color: var(--muted); border: 1px solid var(--ig-line); padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.filtros button:hover { color: var(--text); border-color: var(--muted); }
+.filtros button[aria-pressed="true"] { background: var(--ig-light); color: var(--ig-surface); border-color: var(--ig-light); }
+.itens { list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: 470px; overflow: auto; padding-right: 4px; }
+.item { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--ig-line); background: var(--ig-card); border-left: 4px solid var(--c, var(--ig-light)); transition: background .15s; }
+.item:hover, .item.ativo { background: #223029; }
+.item .nome { font-weight: 700; font-size: 15px; line-height: 1.3; }
+.item .sub { color: var(--muted); font-size: 13px; }
+.item .tags { color: #7d7a70; font-size: 12px; }
+.vazio { color: var(--muted); font-size: 14px; }
+.item.den-presbiteriana { --c: var(--presb); }
+.item.den-batista { --c: var(--batista); }
+.item.den-assembleia-de-deus { --c: var(--ad); }
+.item.den-adventista { --c: var(--adventista); }
+
+.mapa-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.barra-mapa { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; font-weight: 600; }
+.barra-acao { background: none; border: 1px solid var(--ig-line); color: var(--ig-light); padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.barra-acao:hover { border-color: var(--ig-light); }
+.mapa { height: 480px; width: 100%; border: 1px solid var(--ig-line); background: #18201e; }
+.mapa-semjs { padding: 20px; color: var(--muted); font-size: 14px; }
+.legenda { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 12px; }
+.legenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+.legenda .legenda-fonte::before { display: none; }
+.legenda-fonte a { color: var(--ig-light); }
+
+/* pinos (divIcon do mapa.js) */
+.pino { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--c, var(--ig-light)); border: 3px solid var(--ig-surface); box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.pino-projeto { border-style: dashed; }
+.pino-graca { background: transparent; border: 3px solid var(--c, var(--graca)); }
+.leaflet-tooltip.rotulo-pino { background: rgba(17,17,16,.85); color: var(--text); border: 1px solid var(--ig-line); box-shadow: none; font-weight: 600; font-size: 12px; padding: 3px 7px; }
+.leaflet-tooltip.rotulo-pino::before { display: none; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--ig-card); color: var(--text); box-shadow: 0 8px 24px rgba(0,0,0,.4); border-radius: 0; }
+.leaflet-popup-content { margin: 12px 14px; font-size: 13px; }
+.leaflet-popup-content strong { display: block; font-size: 14px; }
+.leaflet-popup-content .pop-sub { display: block; color: var(--muted); margin: 2px 0 6px; }
+.leaflet-popup-content a { color: var(--ig-light); font-weight: 700; }
+.leaflet-control-zoom a { background: var(--ig-card) !important; color: var(--text) !important; border-color: var(--ig-line) !important; }
+.leaflet-container .leaflet-control-attribution { background: rgba(17,17,16,.7); color: var(--muted); }
+.leaflet-container .leaflet-control-attribution a { color: var(--ig-light); }
+
+/* cartoes */
+.grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.cartao { display: flex; flex-direction: column; padding: 26px; border: 1px solid var(--ig-line); background: var(--ig-card); border-top: 3px solid var(--c, var(--ig-light)); min-height: 240px; }
+.cartao:hover { text-decoration: none; background: #223029; }
+.cartao-den { color: var(--c, var(--ig-light)); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+.cartao h3 { font-size: 21px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 10px; }
+.cartao p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+.cartao-meta { margin-top: auto; color: #7d7a70; font-size: 12px; }
+.cartao.den-presbiteriana { --c: var(--presb); }
+.cartao.den-batista { --c: var(--batista); }
+.cartao.den-assembleia-de-deus { --c: var(--ad); }
+.cartao.den-adventista { --c: var(--adventista); }
+.cartao.projeto { --c: var(--projeto); }
+.cartao.den-graca { --c: var(--graca); }
+
+/* contribuir */
+.contribuir { border-bottom: none; }
+
+.rodape { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 28px 0 48px; color: var(--muted); font-size: 13px; }
+.rodape a { color: var(--ig-light); }
+
+@media (max-width: 860px) {
+  .explorar, .grade { grid-template-columns: 1fr; }
+  .numeros { grid-template-columns: repeat(2, 1fr); }
+  .mapa { height: 380px; }
+  .wrap { padding: 0 18px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="wrap">
+
+<header class="topo">
+  <a class="marca" href="#"><svg width="34" height="34" viewBox="0 0 102 102" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Igrejas de Pinheiro">
+  <g fill="#2b3a3d">
+    <rect x="0" y="0" width="30" height="30"/>
+    <rect x="36" y="0" width="30" height="30"/>
+    <rect x="0" y="36" width="30" height="30"/>
+    <rect x="72" y="36" width="30" height="30"/>
+    <rect x="0" y="72" width="30" height="30"/>
+    <rect x="72" y="72" width="30" height="30"/>
+  </g>
+  <rect x="72" y="0" width="30" height="30" fill="#5c8f74"/>
+  <rect x="36" y="72" width="30" height="30" fill="#5c8f74"/>
+  <!-- igreja: telhado, corpo, porta e cruz -->
+  <path d="M51 36 L66 48 H36 Z" fill="#8fbfa5"/>
+  <rect x="38" y="48" width="26" height="18" fill="#8fbfa5"/>
+  <rect x="48" y="56" width="6" height="10" fill="#1d2624"/>
+  <rect x="50" y="26" width="2" height="10" fill="#c9a227"/>
+  <rect x="47" y="29" width="8" height="2" fill="#c9a227"/>
+</svg>
+<span>igrejas <span class="sub">de Pinheiro</span></span></a>
+  <nav aria-label="Principal">
+    <a href="#mapa">Mapa</a>
+    <a href="#fichas">Fichas</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#graca-comum">Graça comum</a>
+    <a href="#">Sobre</a>
+  </nav>
+</header>
+
+<section class="abertura">
+  <p class="olho">Pinheiro · Maranhão · Baixada Maranhense</p>
+  <h1>Cada igreja guarda uma história.</h1>
+  <p class="slogan">Documentando a história do Evangelho em Pinheiro, no Maranhão, através das igrejas (e projetos) locais.</p>
+  <div class="numeros">
+    <div><strong>5</strong>igrejas no mapa</div>
+    <div><strong>1</strong>ficha com história</div>
+    <div><strong>2</strong>bairros</div>
+    <div><strong>1991</strong>primeiro registro</div>
+  </div>
+</section>
+
+<section id="mapa" class="explorar" aria-label="Mapa e lista de igrejas">
+  <div class="lista">
+    <h2 class="lista-titulo">Igrejas mapeadas</h2>
+    <label class="campo">Buscar
+      <input type="search" id="busca" placeholder="Nome, bairro ou denominação" autocomplete="off">
+    </label>
+    <div class="filtros" role="group" aria-label="Filtrar por denominação">
+      <button type="button" data-den="" aria-pressed="true">Todas</button>
+      <button type="button" data-den="Presbiteriana" aria-pressed="false">Presbiteriana</button>
+      <button type="button" data-den="Batista" aria-pressed="false">Batista</button>
+      <button type="button" data-den="Assembleia de Deus" aria-pressed="false">Assembleia de Deus</button>
+      <button type="button" data-den="Adventista" aria-pressed="false">Adventista</button>
+    </div>
+    <ul class="itens" id="itens">
+      <li>
+        <a class="item den-assembleia-de-deus" href="#" data-lat="-2.5262067" data-lng="-45.0844147"
+           data-den="Assembleia de Deus" data-tipo="igreja" data-rotulo="AD Missão">
+          <span class="nome">Catedral das Assembleias de Deus Missão — Ministério de Pinheiro</span>
+          <span class="sub">Assembleia de Deus · Centro</span>
+          <span class="tags">sem data de fundação · ficha em revisão</span>
+        </a>
+      </li>
+      <li>
+        <a class="item den-adventista" href="#" data-lat="-2.5174082" data-lng="-45.0857841"
+           data-den="Adventista" data-tipo="igreja" data-rotulo="Adventista Central">
+          <span class="nome">Igreja Adventista do Sétimo Dia — Central</span>
+          <span class="sub">Adventista · Centro</span>
+          <span class="tags">sem data de fundação · ficha em revisão</span>
+        </a>
+      </li>
+      <li>
+        <a class="item den-adventista" href="#" data-lat="-2.5268778" data-lng="-45.0816739"
+           data-den="Adventista" data-tipo="igreja" data-rotulo="Adventista Floresta">
+          <span class="nome">Igreja Adventista do Sétimo Dia — Floresta</span>
+          <span class="sub">Adventista · Floresta</span>
+          <span class="tags">sem data de fundação · ficha em revisão</span>
+        </a>
+      </li>
+      <li>
+        <a class="item den-presbiteriana" href="#" data-lat="-2.5172374" data-lng="-45.0792909"
+           data-den="Presbiteriana" data-tipo="igreja" data-rotulo="Presbiteriana">
+          <span class="nome">Igreja Presbiteriana de Pinheiro</span>
+          <span class="sub">Presbiteriana · Centro</span>
+          <span class="tags">desde 1991</span>
+        </a>
+      </li>
+      <li>
+        <a class="item den-batista" href="#" data-lat="-2.5203958" data-lng="-45.0807502"
+           data-den="Batista" data-tipo="igreja" data-rotulo="1ª Batista">
+          <span class="nome">Primeira Igreja Batista de Pinheiro</span>
+          <span class="sub">Batista · Centro</span>
+          <span class="tags">sem data de fundação · ficha em revisão</span>
+        </a>
+      </li>
+    </ul>
+    <p class="vazio" id="vazio" hidden>Nenhum resultado para os filtros.</p>
+  </div>
+
+  <div class="mapa-col">
+    <div class="barra-mapa">
+      <span>Pinheiro — MA</span>
+      <button type="button" id="ver-todas" class="barra-acao">Ver todas</button>
+    </div>
+    <div id="mapa-canvas" class="mapa" role="application" aria-label="Mapa com a localização das igrejas">
+      <noscript><p class="mapa-semjs">O mapa precisa de JavaScript. Os endereços estão na lista e nas fichas.</p></noscript>
+    </div>
+    <div class="legenda">
+      <span style="--c: var(--presb)">Presbiteriana</span>
+      <span style="--c: var(--batista)">Batista</span>
+      <span style="--c: var(--ad)">Assembleia de Deus</span>
+      <span style="--c: var(--adventista)">Adventista</span>
+      <span class="legenda-fonte">Base cartográfica © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></span>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="fichas">
+  <h2>Fichas</h2>
+  <div class="grade">
+    <a class="cartao den-assembleia-de-deus" href="#">
+      <span class="cartao-den">Assembleia de Deus</span>
+      <h3>Catedral das Assembleias de Deus Missão — Ministério de Pinheiro</h3>
+      <p>A sede do Ministério de Pinheiro, uma das famílias assembleianas da cidade. Está no mapa; a história ainda não.</p>
+      <span class="cartao-meta">Centro</span>
+    </a>
+    <a class="cartao den-adventista" href="#">
+      <span class="cartao-den">Adventista</span>
+      <h3>Igreja Adventista do Sétimo Dia — Central</h3>
+      <p>A congregação adventista do centro, na Rua João Albino. Está no mapa com endereço conferido; a história da comunidade ainda não foi registrada.</p>
+      <span class="cartao-meta">Centro</span>
+    </a>
+    <a class="cartao den-adventista" href="#">
+      <span class="cartao-den">Adventista</span>
+      <h3>Igreja Adventista do Sétimo Dia — Floresta</h3>
+      <p>A congregação adventista do bairro Floresta, no ponto indicado no mapa público. Endereço e história ainda em revisão.</p>
+      <span class="cartao-meta">Floresta</span>
+    </a>
+    <a class="cartao den-presbiteriana" href="#">
+      <span class="cartao-den">Presbiteriana</span>
+      <h3>Igreja Presbiteriana de Pinheiro</h3>
+      <p>A primeira igreja presbiteriana da Baixada Maranhense começou em 1991, numa casa no centro, com uma família missionária e pouco mais que a promessa de pregar.</p>
+      <span class="cartao-meta">Centro · desde 1991</span>
+    </a>
+    <a class="cartao den-batista" href="#">
+      <span class="cartao-den">Batista</span>
+      <h3>Primeira Igreja Batista de Pinheiro</h3>
+      <p>Mapeada no centro da cidade, a poucos passos de onde a igreja presbiteriana também deu os primeiros passos. A história desta comunidade ainda não foi registrada.</p>
+      <span class="cartao-meta">Centro</span>
+    </a>
+  </div>
+</section>
+
+<section class="secao" id="projetos">
+  <h2>Projetos sociais</h2>
+  <p class="lead">Escolinha de futebol, reforço escolar, sopa no sábado, curso de corte e costura: trabalho social cristão feito em Pinheiro, com ou sem vínculo com uma igreja. Nenhum projeto cadastrado ainda.</p>
+  <p class="fonte-cta">Projeto que faz o bem sem igreja por trás? Ele fica em <a href="#graca-comum">Graça comum em ação</a>.</p>
+</section>
+
+<section class="secao" id="graca-comum">
+  <h2>Graça comum em ação</h2>
+  <p class="lead">O bem feito em Pinheiro que não passa pela igreja: escolinha, reforço, mutirão, curso. A tradição reformada chama isso de graça comum — a bondade de Deus que sustenta a vida de todos, crentes ou não. Nenhum projeto cadastrado ainda.</p>
+</section>
+
+<section class="secao contribuir" id="contribuir">
+  <h2>Conhece outra igreja ou outra história?</h2>
+  <p class="lead">O acervo cresce com quem viveu. Envie a história da sua igreja, corrija um dado ou aponte uma foto: tudo passa por revisão antes de entrar no ar.</p>
+  <div class="acoes">
+  </div>
+</section>
+
+<footer class="rodape">
+  <span>Projeto independente · sem vínculo com denominação, convenção ou igreja · não recebe dinheiro de ninguém</span>
+  <a href="#">Código aberto no GitHub</a>
+</footer>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin=""></script>
+<script>
+/* Mapa (Leaflet + OpenStreetMap), rótulos fixos e filtros da lista.
+   Lê os dados direto dos itens que o Hugo já renderizou: sem JSON duplicado. */
+(function () {
+  "use strict";
+
+  /* A seção leva id="mapa" (âncora do menu); o mapa em si é #mapa-canvas. */
+  var elMapa = document.getElementById("mapa-canvas") || document.querySelector(".mapa");
+  var lista = document.getElementById("itens");
+  if (!elMapa || !lista) return;
+
+  var itens = Array.prototype.slice.call(lista.querySelectorAll(".item"));
+  var aviso = document.getElementById("vazio");
+  var verTodas = document.getElementById("ver-todas");
+
+  if (typeof L === "undefined") {
+    elMapa.innerHTML =
+      '<p class="mapa-semjs">Não foi possível carregar o mapa agora. ' +
+      "Os endereços de cada igreja estão na lista e nas fichas.</p>";
+    return;
+  }
+
+  var mapa = L.map(elMapa, {
+    center: [-2.5213, -45.0818],
+    zoom: 15,
+    scrollWheelZoom: false,
+    zoomControl: true
+  });
+
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(mapa);
+
+  mapa.on("click", function () { mapa.scrollWheelZoom.enable(); });
+  mapa.on("mouseout", function () { mapa.scrollWheelZoom.disable(); });
+
+  var marcadores = [];
+  var pontos = [];
+  var ultimoZoomRotulo = 0;
+
+  itens.forEach(function (item) {
+    var lat = parseFloat(item.dataset.lat);
+    var lng = parseFloat(item.dataset.lng);
+    if (isNaN(lat) || isNaN(lng)) return;
+
+    var cor = getComputedStyle(item).getPropertyValue("--c").trim() || "#1c2b2e";
+    var nome = item.querySelector(".nome").textContent.trim();
+    var rotulo = (item.dataset.rotulo || "").trim() || nome;
+    var sub = (item.querySelector(".sub") || {}).textContent || "";
+    var href = item.getAttribute("href");
+    var tipo = item.dataset.tipo;
+    var projeto = tipo === "projeto" || tipo === "graca";
+    var classePino = tipo === "graca" ? " pino-graca" : projeto ? " pino-projeto" : "";
+
+    var icone = L.divIcon({
+      className: "",
+      html: '<span class="pino' + classePino + '"></span>',
+      iconSize: [20, 20],
+      iconAnchor: [10, 10],
+      popupAnchor: [0, -12]
+    });
+
+    var marcador = L.marker([lat, lng], {
+      icon: icone,
+      title: nome,
+      alt: nome + (sub ? " — " + sub.trim() : ""),
+      riseOnHover: true,
+      zIndexOffset: projeto ? 0 : 100
+    }).addTo(mapa);
+
+    var pino = marcador.getElement().querySelector(".pino");
+    if (pino) pino.style.setProperty("--c", cor);
+
+    marcador.bindTooltip(rotulo, {
+      permanent: true,
+      direction: "right",
+      offset: [12, 0],
+      className: "rotulo-pino",
+      opacity: 1
+    });
+
+    marcador.bindPopup(
+      "<strong>" + nome + "</strong>" +
+      (sub.trim() ? '<span class="pop-sub">' + sub.trim() + "</span>" : "") +
+      '<a href="' + href + '">Abrir ficha →</a>'
+    );
+
+    marcador.on("click", function () { destacar(item, false); });
+    item.addEventListener("mouseenter", function () { destacar(item, false); });
+    item.addEventListener("focus", function () { destacar(item, false); });
+    item.addEventListener("click", function () { destacar(item, true); });
+
+    marcadores.push({ marcador: marcador, item: item });
+    pontos.push([lat, lng]);
+  });
+
+  function destacar(item, abrirPopup) {
+    itens.forEach(function (i) { i.classList.remove("ativo"); });
+    item.classList.add("ativo");
+    marcadores.forEach(function (m) {
+      if (m.item === item && abrirPopup) m.marcador.openPopup();
+    });
+  }
+
+  function enquadrar() {
+    if (pontos.length === 1) mapa.setView(pontos[0], 16);
+    else if (pontos.length > 1) mapa.fitBounds(pontos, { padding: [60, 60], maxZoom: 16 });
+  }
+
+  enquadrar();
+
+  /* Esconde os rótulos quando o mapa está muito afastado, para não empilhar. */
+  function ajustarRotulos() {
+    var mostra = mapa.getZoom() >= 14;
+    if (mostra === ultimoZoomRotulo) return;
+    ultimoZoomRotulo = mostra;
+    marcadores.forEach(function (m) {
+      var rotulo = m.marcador.getTooltip();
+      if (rotulo) rotulo.getElement().style.display = mostra ? "" : "none";
+    });
+  }
+  mapa.on("zoomend", ajustarRotulos);
+  ajustarRotulos();
+
+  /* ---- Filtros ---- */
+  var busca = document.getElementById("busca");
+  var botoes = Array.prototype.slice.call(document.querySelectorAll(".filtros button"));
+  var denAtual = "";
+
+  function aplicar() {
+    var termo = (busca && busca.value ? busca.value : "").toLowerCase().trim();
+    var visiveis = 0;
+
+    marcadores.forEach(function (m) {
+      var item = m.item;
+      var texto = item.textContent.toLowerCase();
+      var okTexto = !termo || texto.indexOf(termo) !== -1;
+      var okDen = !denAtual || item.dataset.den === denAtual;
+      var ok = okTexto && okDen;
+
+      item.parentElement.hidden = !ok;
+      if (ok) {
+        if (!mapa.hasLayer(m.marcador)) m.marcador.addTo(mapa);
+        visiveis++;
+      } else {
+        if (mapa.hasLayer(m.marcador)) m.marcador.remove();
+        item.classList.remove("ativo");
+      }
+    });
+
+    if (aviso) aviso.hidden = visiveis !== 0;
+  }
+
+  if (busca) busca.addEventListener("input", aplicar);
+
+  botoes.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      denAtual = botao.dataset.den || "";
+      botoes.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === botao ? "true" : "false");
+      });
+      aplicar();
+      enquadrar();
+    });
+  });
+
+  if (verTodas) {
+    verTodas.addEventListener("click", function () {
+      denAtual = "";
+      if (busca) busca.value = "";
+      botoes.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.dataset.den ? "false" : "true");
+      });
+      aplicar();
+      enquadrar();
+    });
+  }
+})();
+
+</script>
+</body>
+</html>

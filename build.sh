@@ -1,3 +1,5 @@
 #!/bin/sh
 set -eu
-hugo --minify --gc
+rm -rf public
+mkdir -p public
+cp index.html public/
